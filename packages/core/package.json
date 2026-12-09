@@ -1,0 +1,35 @@
+{
+  "name": "arc-reactive-events",
+  "version": "0.1.0",
+  "description": "Reactive Event Protocol primitives for Arc: a generic escrow + stage registry, the EIP-712 attestation and terms types, the execution-receipt envelope, and a viem client that reads receipts and builds attestations.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./abi": {
+      "types": "./dist/abi.d.ts",
+      "default": "./dist/abi.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "keywords": ["arc", "ethereum", "eip-712", "escrow", "attestation", "events", "usdc"],
+  "repository": { "type": "git", "url": "https://github.com/your-org/arc-reactive-events" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "viem": "2.58.10"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "5.7.3",
+    "vitest": "5.1.2"
+  }
+}
