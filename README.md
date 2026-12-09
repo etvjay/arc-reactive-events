@@ -87,6 +87,14 @@ domain separator `0xe7384632236095ecfe1b0a25254ece8c3ae069960faf00d7defd3d882a4f
   `BadSequence`, `BadSignature`, `NotVerifier`, `NotPayee`, `Overflow`.
 - Events: `AgreementRegistered`, `StageOpened`, `EvidenceSubmitted`, `ExecutionReceipt`, `Withdrawal`.
 
+## Gotchas
+
+Signing locally means you populate the transaction: Arc's `eth_fillTransaction` simulates without the
+caller, so a fill-based path sees `msg.sender == address(0)` and the registry reverts `NotPayee()`
+(`0x56cab67b`) before anything is signed. `packages/core/src/writer.ts` always sends an explicit gas, and
+`test/writer.test.ts` asserts it. Symptom, full explanation and the custom-error selector table:
+[docs/gotchas.md](docs/gotchas.md).
+
 ## Design notes
 
 - **The deployed bytecode is normative.** The EIP-712 type strings in `packages/core/src/eip712.ts` are
